@@ -1,1059 +1,949 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   border-radius: 10px;
-  font-weight: bold;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-@media (max-width: 600px) {
-
-  .course-details {
-    padding: 12px;
-  }
-
-  .course-detail-card {
-    padding: 20px;
-  }
-
-  .course-detail-card h3 {
-    font-size: 21px;
-  }
-
-}
-
-</style>
 <title>Iqra Quran Academy | Online Quran Learning</title>
 
-<meta
-  name="description"
-  content="Iqra Quran Academy - Quran learning, Hifz and Nazra classes."
->
-<meta charset="UTF-8">
+<meta name="description"
+content="Iqra Quran Academy - Online Quran learning, Hifz, Nazra and Tajweed classes.">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>Iqra Quran Academy</title>
+<link rel="icon" type="image/png" href="g.png">
 
 <style>
 
-/* =========================
-   BASIC
-========================= */
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+:root{
+  --green:#087b51;
+  --green-dark:#075b3d;
+  --green-deep:#043d2c;
+  --green-light:#edf8f2;
+  --gold:#f4d66f;
+  --gold-dark:#d4ae3f;
+  --white:#fff;
+  --cream:#f8fbf9;
+  --text:#173d2b;
+  --muted:#687970;
+  --border:#dceae2;
+  --shadow:0 12px 35px rgba(4,61,44,.08);
+  --shadow-hover:0 20px 45px rgba(4,61,44,.14);
+  --radius:20px;
 }
 
-html{
-  scroll-behavior:smooth;
-}
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
 
 body{
-  font-family:Arial, sans-serif;
-  color:#173d2b;
-  background:#edf7f0;
-  line-height:1.6;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 90% 5%,rgba(244,214,111,.10),transparent 25%),
+    var(--cream);
+  line-height:1.65;
 }
 
+a{color:inherit;}
 
-/* =========================
-   headER
-========================= */
+button,input,select{font:inherit;}
+
+button{cursor:pointer;}
 
 header{
   min-height:700px;
-
+  color:white;
+  position:relative;
+  overflow:hidden;
   background:
-    linear-gradient(
-      rgba(3,58,39,.78),
-      rgba(3,88,57,.82)
-    ),
+    linear-gradient(135deg,rgba(3,61,44,.94),rgba(8,123,81,.86)),
     url("g.png");
-
   background-size:cover;
   background-position:center;
-
-  color:white;
 }
 
+header:before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border:1px solid rgba(244,214,111,.14);
+  border-radius:50%;
+  right:-230px;
+  top:-230px;
+  box-shadow:
+    0 0 0 50px rgba(244,214,111,.025),
+    0 0 0 100px rgba(244,214,111,.018);
+}
+
+header:after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:50%;
+  left:-170px;
+  bottom:-180px;
+}
 
 .navbar{
-  max-width:1150px;
+  max-width:1180px;
   margin:auto;
-
-  padding:18px 20px;
-
+  padding:16px 20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-
-  gap:20px;
+  gap:25px;
+  position:relative;
+  z-index:5;
+  border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
+.brand{display:flex;align-items:center;gap:12px;}
 
 .logo{
-  width:68px;
-  height:68px;
-
+  width:62px;
+  height:62px;
   border-radius:50%;
   overflow:hidden;
-
-  border:3px solid #f5dc79;
-
-  background:#07583c;
-
+  border:3px solid var(--gold);
+  background:var(--green-dark);
   flex-shrink:0;
+  box-shadow:0 5px 20px rgba(0,0,0,.18);
 }
 
+.logo img{width:100%;height:100%;object-fit:cover;}
 
-.logo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+.brand h1{color:white;font-size:21px;line-height:1.2;}
 
+.brand small{color:#d9eee3;font-size:12px;}
 
-.brand h1{
-  font-size:23px;
-}
-
-
-.brand small{
-  color:#e9f5ed;
-}
-
-
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-}
-
+nav{display:flex;flex-wrap:wrap;gap:5px;}
 
 nav a{
-  color:white;
+  color:rgba(255,255,255,.9);
   text-decoration:none;
-  font-weight:bold;
+  font-size:14px;
+  font-weight:700;
+  padding:9px 13px;
+  border-radius:11px;
+  transition:.25s;
 }
 
-
-nav a:hover{
-  color:#f5dc79;
-}
-
-
-/* =========================
-   HERO
-========================= */
+nav a:hover{color:white;background:rgba(255,255,255,.11);}
 
 .hero{
-  max-width:1150px;
-  margin:90px auto 0;
-
-  padding:20px;
-
+  max-width:1180px;
+  margin:65px auto 0;
+  padding:30px 20px;
   display:grid;
-  grid-template-columns:1fr 1fr;
-
-  gap:45px;
-
+  grid-template-columns:1.05fr .95fr;
+  gap:55px;
   align-items:center;
+  position:relative;
+  z-index:2;
 }
 
-
 .hero-text h2{
-  font-size:52px;
-  line-height:1.15;
-
+  color:white;
+  font-size:clamp(42px,5vw,62px);
+  line-height:1.08;
+  letter-spacing:-1.5px;
   margin-bottom:20px;
 }
 
-
 .hero-text p{
-  font-size:18px;
-  max-width:570px;
-
-  margin-bottom:28px;
+  color:rgba(255,255,255,.84);
+  font-size:17px;
+  max-width:580px;
+  margin-bottom:27px;
 }
 
-
-.button{
-  display:inline-block;
-
-  background:#f4d66f;
-  color:#173d2b;
-
-  border:none;
-  border-radius:10px;
-
-  padding:12px 20px;
-
-  font-weight:bold;
+.hero-green-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--gold),#d9b94d)!important;
+  color:#173d2b!important;
+  padding:13px 22px;
+  border-radius:12px;
   text-decoration:none;
-
-  cursor:pointer;
+  font-weight:800;
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 10px 25px rgba(0,0,0,.18);
+  transition:.25s;
 }
 
-
-.button:hover{
-  opacity:.9;
+.hero-green-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
 }
 
-
-/* =========================
-   QURAN SCENE
-========================= */
+.hero-text .hero-students{
+  margin-top:15px;
+  font-size:13px;
+  color:rgba(255,255,255,.68);
+}
 
 .quran-scene{
-
-  min-height:360px;
-
-  border-radius:30px;
-
+  min-height:390px;
+  border-radius:28px;
   position:relative;
   overflow:hidden;
-
   display:flex;
-
   flex-direction:column;
-
   justify-content:center;
   align-items:center;
-
   text-align:center;
-
   background:
-
-    linear-gradient(
-      rgba(80,170,196,.55),
-      rgba(225,241,221,.65)
-    ),
-
+    linear-gradient(rgba(8,123,81,.30),rgba(3,61,44,.42)),
     url("g.png");
-
   background-size:cover;
   background-position:center;
-
-  border:2px solid rgba(255,255,255,.5);
-
-  box-shadow:
-    0 20px 50px rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+  animation:floatScene 5s ease-in-out infinite;
 }
 
+.quran-scene:before{
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+}
 
 .moon{
-  font-size:125px;
-
-  color:#fff0a4;
-
+  font-size:120px;
   line-height:1;
-
-  text-shadow:
-    0 5px 15px rgba(0,0,0,.25);
+  color:#fff0a4;
+  text-shadow:0 7px 20px rgba(0,0,0,.25);
 }
-
 
 .quran-icon{
-  font-size:80px;
-
-  margin-top:-15px;
-
-  filter:
-    drop-shadow(
-      0 8px 5px rgba(0,0,0,.25)
-    );
+  font-size:75px;
+  margin-top:-12px;
+  filter:drop-shadow(0 8px 6px rgba(0,0,0,.25));
 }
 
+.quran-scene h3{color:white;margin-top:10px;font-size:20px;}
 
-.quran-scene h3{
-  margin-top:10px;
+.quran-scene p{color:white;font-weight:bold;font-size:14px;margin:0;}
 
-  font-size:20px;
-
-  color:#fff;
+@keyframes floatScene{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
 }
-
-
-.quran-scene p{
-  color:white;
-
-  font-weight:bold;
-}
-
-
-/* =========================
-   GENERAL SECTIONS
-========================= */
 
 section{
   max-width:1100px;
-
   margin:auto;
-
-  padding:70px 20px 10px;
+  padding:75px 20px 10px;
 }
-
 
 section h2{
+  color:var(--green-dark);
   font-size:34px;
-
-  color:#075b3d;
-
+  line-height:1.25;
   margin-bottom:8px;
 }
 
-
-.subtitle{
-  color:#688174;
-
-  margin-bottom:25px;
-}
-
-
-/* =========================
-   CARDS
-========================= */
-
-.card{
-
-  background:white;
-
-  border:1px solid #d7e8dc;
-
+section h2:after{
+  content:"";
+  display:block;
+  width:48px;
+  height:4px;
+  margin-top:12px;
   border-radius:20px;
-
-  padding:25px;
-
-  box-shadow:
-    0 10px 30px rgba(0,0,0,.06);
+  background:linear-gradient(90deg,var(--green),var(--gold));
 }
 
+.subtitle{color:var(--muted);margin-bottom:25px;}
 
-/* =========================
-   FORM
-========================= */
-
-form{
-  display:grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap:18px;
+.card,.course,.teacher,.payment,.testimonial,.package,
+.wide-course-card,.get-card,.info-card,.why-choose-card{
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
 
-
-label{
-  font-weight:bold;
-
-  color:#214936;
-
-  font-size:14px;
+.card:hover,.course:hover,.teacher:hover,.payment:hover,.testimonial:hover,
+.package:hover,.wide-course-card:hover,.get-card:hover,.info-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-hover);
+  border-color:#bcd9ca;
 }
 
+.what-you-get{max-width:1100px;margin:auto;padding:75px 20px 20px;}
 
-input,
-select{
+.what-you-get h2{font-size:34px;color:var(--green-dark);margin-bottom:28px;}
 
-  width:100%;
+.get-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
 
-  margin-top:7px;
+.get-card{padding:28px 20px;text-align:center;}
 
-  padding:13px;
+.get-icon{
+  width:68px;
+  height:68px;
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  background:var(--green-light);
+  font-size:31px;
+  border:1px solid #d5eade;
+}
 
-  border:1px solid #cbded2;
+.get-card h3{color:var(--green-dark);font-size:19px;margin-bottom:8px;}
 
-  border-radius:9px;
+.get-card p{color:var(--muted);font-size:14px;}
 
-  background:white;
+.info-card{padding:30px;margin-top:20px;}
 
+.info-icon{
+  width:65px;
+  height:65px;
+  border-radius:18px;
+  background:var(--green-light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  margin-bottom:16px;
+}
+
+.info-card h3{color:var(--green-dark);font-size:25px;margin-bottom:10px;}
+
+.info-short{
+  color:var(--muted);
   font-size:15px;
+  line-height:1.8;
+  margin-bottom:12px;
 }
 
+.card{padding:30px;}
 
-input:focus,
-select:focus{
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
 
+label{font-weight:700;color:#214936;font-size:14px;}
+
+input,select{
+  width:100%;
+  margin-top:7px;
+  padding:13px 14px;
+  border:1px solid #cfe0d6;
+  border-radius:11px;
+  background:#fcfefd;
+  color:var(--text);
+  transition:.2s;
+}
+
+input:focus,select:focus{
   outline:none;
-
-  border-color:#087b51;
-
-  box-shadow:
-    0 0 0 3px rgba(8,123,81,.1);
+  border-color:var(--green);
+  box-shadow:0 0 0 4px rgba(8,123,81,.09);
+  background:white;
 }
 
+.full{grid-column:1/-1;}
 
-.full{
-  grid-column:1/-1;
+.button,.green-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--green),#096443);
+  color:white;
+  border:none;
+  border-radius:11px;
+  padding:11px 17px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 7px 18px rgba(8,123,81,.15);
+  transition:.25s;
 }
 
-
-/* =========================
-   NOTICE
-========================= */
+.button:hover,.green-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 11px 24px rgba(8,123,81,.22);
+}
 
 .notice{
-
   display:none;
-
   margin-top:18px;
-
-  padding:14px;
-
-  background:#def4e6;
-
+  padding:15px 17px;
+  background:#e5f6eb;
   color:#145536;
-
-  border-radius:10px;
-
-  font-weight:bold;
+  border:1px solid #c8e8d2;
+  border-left:4px solid var(--green);
+  border-radius:11px;
+  font-weight:700;
 }
 
-
-/* =========================
-   COURSES
-========================= */
-
-.courses{
-
-  display:grid;
-
-  grid-template-columns:
-    repeat(3,1fr);
-
-  gap:20px;
+.security-notice{
+  margin-top:17px;
+  padding:13px 15px;
+  border-radius:11px;
+  background:#fff9e7;
+  border:1px solid #ead58b;
+  color:#705c12;
+  font-size:13px;
 }
 
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 
-.course{
-
-  background:white;
-
-  border-radius:18px;
-
-  padding:25px;
-
-  text-align:center;
-
-  border:1px solid #d7e8dc;
-
-  box-shadow:
-    0 10px 25px rgba(0,0,0,.05);
-}
-
+.course{padding:28px 23px;text-align:center;}
 
 .course-icon{
-  font-size:45px;
-
-  margin-bottom:10px;
+  width:68px;
+  height:68px;
+  margin:0 auto 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--green-light);
+  border-radius:18px;
+  font-size:38px;
 }
 
+.course h3{color:var(--green-dark);font-size:21px;}
 
-.course h3{
-  font-size:22px;
-
-  margin-bottom:8px;
-}
-
+.course p{color:var(--muted);font-size:14px;}
 
 .price{
-
   display:block;
-
-  color:#087b51;
-
-  font-size:28px;
-
-  font-weight:bold;
-
+  color:var(--green);
+  font-size:25px;
+  font-weight:900;
   margin-top:12px;
 }
 
+#wide-courses{max-width:1100px;margin:auto;padding:75px 20px 20px;}
 
-/* =========================
-   TEACHERS
-========================= */
+.wide-courses-title{text-align:center;max-width:800px;margin:0 auto 35px;}
 
-.teachers{
-
-  display:grid;
-
-  grid-template-columns:
-    repeat(2,1fr);
-
-  gap:20px;
-}
-
-
-.teacher{
-
-  background:white;
-
-  border-radius:18px;
-
-  padding:25px;
-
-  border:1px solid #d7e8dc;
-
-  box-shadow:
-    0 10px 25px rgba(0,0,0,.05);
-}
-
-
-.teacher h3{
-  color:#075b3d;
-
-  font-size:23px;
-
+.wide-courses-title span{
+  display:inline-block;
+  color:var(--green);
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:2px;
   margin-bottom:8px;
 }
 
+.wide-courses-title h2{color:var(--green-dark);font-size:34px;}
 
-.info{
+.wide-courses-title h2:after{margin-left:auto;margin-right:auto;}
 
-  background:#eff8f2;
+.wide-courses-title p{color:var(--muted);font-size:15px;}
 
-  padding:11px 13px;
+.wide-course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 
-  border-radius:9px;
+.wide-course-card{padding:30px 25px;text-align:center;}
 
-  margin-top:9px;
-}
-
-
-.teacher-buttons{
-
-  margin-top:17px;
-
+.wide-course-icon{
+  width:75px;
+  height:75px;
+  margin:0 auto 18px;
   display:flex;
-
-  flex-wrap:wrap;
-
-  gap:10px;
+  align-items:center;
+  justify-content:center;
+  border-radius:21px;
+  background:var(--green-light);
+  font-size:39px;
 }
 
+.wide-course-card h3{color:var(--green-dark);font-size:22px;margin-bottom:9px;}
 
-.green-button{
+.wide-course-card p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
 
+.wide-course-button{
   display:inline-block;
-
-  background:#087b51;
-
+  background:var(--green);
   color:white;
-
-  padding:10px 14px;
-
-  border-radius:9px;
-
+  padding:10px 18px;
+  border-radius:10px;
   text-decoration:none;
-
-  border:none;
-
-  cursor:pointer;
-
   font-weight:bold;
 }
 
+#why-choose{max-width:none;padding:90px 6%;background:#f4f9f6;}
 
-/* =========================
-   DASHBOARD
-========================= */
+.why-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+
+.why-tag{
+  display:inline-block;
+  margin-bottom:12px;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--green);
+}
+
+.why-content h2{margin:0 0 15px;font-size:42px;color:#17352c;}
+
+#why-choose .subtitle{max-width:620px;margin-bottom:32px;color:var(--muted);}
+
+.why-points{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-bottom:35px;
+}
+
+.why-point{display:flex;align-items:flex-start;gap:13px;}
+
+.why-point .why-icon{
+  min-width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+}
+
+.why-point h3{color:#17352c;font-size:17px;margin-bottom:5px;}
+
+.why-point p{color:var(--muted);font-size:13px;line-height:1.6;}
+
+.why-choose-card{padding:25px;}
+
+.why-choose-icon{
+  width:47px;
+  height:47px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  background:var(--green-light);
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.why-choose-card h3{color:#17352c;margin-bottom:9px;}
+
+.why-short,.why-full p{color:var(--muted);font-size:14px;line-height:1.8;}
+
+.why-learn{
+  padding:10px 18px;
+  border:none;
+  border-radius:9px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.why-full{
+  display:none;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid #e3ebe7;
+}
+
+.why-full p{margin-bottom:15px;}
+
+.why-image{display:flex;justify-content:center;}
+
+.why-image-frame{width:100%;max-width:500px;position:relative;}
+
+.why-image-frame img{
+  width:100%;
+  height:540px;
+  object-fit:cover;
+  display:block;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.why-image-frame:after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:15px;
+  left:15px;
+  border:2px solid var(--green);
+  border-radius:25px;
+  z-index:-1;
+}
+
+.package-section{margin-top:30px;}
+
+.package-title{text-align:center;margin-bottom:30px;}
+
+.package-title h2{color:var(--green-dark);font-size:30px;}
+
+.package-title h2:after{margin-left:auto;margin-right:auto;}
+
+.package-title p{color:var(--muted);}
+
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+.package{padding:28px 23px;text-align:center;}
+
+.package-icon{font-size:42px;margin-bottom:8px;}
+
+.package h3{color:var(--green-dark);font-size:21px;margin-bottom:8px;}
+
+.package-price{
+  color:var(--green);
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:17px;
+}
+
+.package ul{list-style:none;margin-bottom:18px;}
+
+.package li{
+  color:var(--muted);
+  padding:6px 0;
+  border-bottom:1px solid #edf2ef;
+  font-size:14px;
+}
+
+.package li:before{
+  content:"✓";
+  color:var(--green);
+  font-weight:bold;
+  margin-right:7px;
+}
+
+.package-subjects{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin:19px 0;
+}
+
+.package-subjects div{
+  background:var(--green-light);
+  border:1px solid #d7e8dc;
+  border-radius:11px;
+  padding:11px 7px;
+  color:var(--green-dark);
+  font-size:14px;
+  font-weight:bold;
+}
+
+.package-button{
+  display:inline-block;
+  background:var(--green);
+  color:white;
+  padding:10px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.teachers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+
+.teacher{padding:28px 22px;}
+
+.teacher h3{color:var(--green-dark);font-size:22px;margin-bottom:12px;}
+
+.info{
+  background:var(--green-light);
+  border:1px solid #dbece2;
+  padding:10px 12px;
+  border-radius:10px;
+  margin-top:9px;
+  color:#315c49;
+  font-size:14px;
+}
+
+.teacher-buttons{margin-top:17px;display:flex;flex-wrap:wrap;gap:10px;}
 
 .students{
-
   margin-top:20px;
-
   display:grid;
-
-  grid-template-columns:
-    repeat(2,1fr);
-
+  grid-template-columns:repeat(2,1fr);
   gap:15px;
 }
 
-
 .student-card{
-
-  background:#f5faf6;
-
+  background:#f6fbf8;
   border:1px solid #d9e9de;
-
-  border-radius:14px;
-
+  border-radius:15px;
   padding:18px;
 }
 
+.student-card h3{color:var(--green-dark);margin-bottom:8px;}
 
-.student-card h3{
-  color:#075b3d;
-
-  margin-bottom:8px;
-}
-
-
-/* =========================
-   PROFILE
-========================= */
+.logout-button{margin-top:20px;}
 
 .profile-grid{
-
   display:grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
+  grid-template-columns:1fr 1fr;
   gap:12px;
-
   margin-top:18px;
 }
 
-
 .profile-item{
-
-  background:#eff8f2;
-
+  background:var(--green-light);
+  border:1px solid #d9e9de;
   padding:13px;
-
-  border-radius:9px;
+  border-radius:10px;
 }
 
-
-.profile-item strong{
-  display:block;
-
-  color:#075b3d;
-
-  margin-bottom:3px;
-}
-
-
-/* =========================
-   CHAT
-========================= */
+.profile-item strong{display:block;color:var(--green-dark);margin-bottom:3px;}
 
 .chat-box{
-
   background:white;
-
-  border:1px solid #d7e8dc;
-
-  border-radius:18px;
-
+  border:1px solid var(--border);
+  border-radius:20px;
   overflow:hidden;
+  box-shadow:var(--shadow);
 }
 
-
 .chat-header{
-
-  background:#087b51;
-
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
   color:white;
-
-  padding:16px;
-
+  padding:17px;
   font-weight:bold;
 }
 
-
 .chat-messages{
-
   min-height:280px;
-
-  padding:18px;
-
-  background:#edf7f0;
+  max-height:420px;
+  overflow-y:auto;
+  padding:20px;
+  background:#f3f9f6;
 }
-
 
 .message{
-
   background:white;
-
   padding:11px 14px;
-
-  border-radius:12px;
-
+  border-radius:14px;
   margin-bottom:10px;
-
   max-width:75%;
-
-  box-shadow:
-    0 2px 8px rgba(0,0,0,.04);
+  border:1px solid #e0ebe5;
+  box-shadow:0 3px 9px rgba(0,0,0,.04);
 }
 
-
 .my-message{
-
-  background:#087b51;
-
+  background:var(--green);
   color:white;
-
+  border-color:var(--green);
   margin-left:auto;
 }
 
-
 .chat-form{
-
   display:flex;
-
   gap:10px;
-
-  padding:12px;
-
+  padding:13px;
   background:white;
+  border-top:1px solid var(--border);
 }
 
-
-.chat-form input{
-  margin:0;
-}
-
+.chat-form input{margin:0;}
 
 .chat-form button{
-
   border:none;
-
-  background:#087b51;
-
+  background:var(--green);
   color:white;
-
-  padding:0 18px;
-
-  border-radius:9px;
-
-  cursor:pointer;
+  padding:0 20px;
+  border-radius:10px;
+  font-weight:bold;
 }
 
+.payments{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 
-/* =========================
-   FEES
-========================= */
+.payment{padding:28px 22px;text-align:center;}
 
-.payments{
+.payment h3{color:var(--green-dark);margin-bottom:8px;}
 
-  display:grid;
+.payment p{color:var(--muted);font-size:14px;}
 
-  grid-template-columns:
-    repeat(3,1fr);
-
-  gap:20px;
+.about-text{
+  color:var(--muted);
+  font-size:16px;
+  max-width:900px;
+  margin-bottom:18px;
+  line-height:1.85;
 }
 
-
-.payment{
-
-  background:white;
-
-  padding:25px;
-
+.follow-us{
+  max-width:1100px;
+  margin:auto;
+  padding:65px 20px 20px;
   text-align:center;
-
-  border-radius:18px;
-
-  border:1px solid #d7e8dc;
 }
 
+.follow-us h2{font-size:34px;color:var(--green-dark);}
 
-/* =========================
-   FOOTER
-========================= */
+.follow-us h2:after{margin-left:auto;margin-right:auto;}
+
+.follow-us p{color:var(--muted);margin-bottom:25px;}
+
+.social-links{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.social-link{
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:50%;
+  text-decoration:none;
+  font-size:24px;
+  box-shadow:var(--shadow);
+  transition:.25s;
+}
+
+.social-link:hover{transform:translateY(-5px);background:var(--green-light);}
+
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+.testimonial{padding:27px;}
+
+.testimonial-icon{font-size:36px;margin-bottom:10px;}
+
+.testimonial p{
+  color:var(--muted);
+  line-height:1.75;
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.testimonial h3{color:var(--green-dark);font-size:17px;}
+
+.testimonial-dots{
+  text-align:center;
+  margin-top:25px;
+  color:var(--green);
+  letter-spacing:7px;
+}
 
 footer{
-
-  margin-top:70px;
-
-  padding:35px 20px;
-
   text-align:center;
-
+  background:
+    radial-gradient(circle at 80% 0%,rgba(244,214,111,.12),transparent 25%),
+    var(--green-deep);
   color:white;
-
-  background:#063d2b;
+  padding:55px 20px 30px;
+  margin-top:70px;
+  border-top:3px solid var(--gold);
 }
 
+footer h3{color:white;font-size:22px;margin-bottom:8px;}
 
-footer h3{
-  margin-bottom:7px;
-}
+footer p{color:#cfe6da;font-size:14px;}
 
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:800px){
-
-  header{
-    min-height:auto;
-
-    padding-bottom:50px;
-  }
-
-
-  .navbar{
-
-    flex-direction:column;
-
-    text-align:center;
-  }
-
-
+@media(max-width:900px){
+  .navbar{align-items:flex-start;flex-direction:column;}
   nav{
-    justify-content:center;
+    width:100%;
+    justify-content:flex-start;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    scrollbar-width:none;
   }
+  nav::-webkit-scrollbar{display:none;}
+  nav a{white-space:nowrap;}
+  .hero{grid-template-columns:1fr;margin-top:40px;}
+  .hero-text{text-align:center;}
+  .hero-text p{margin-left:auto;margin-right:auto;}
+  .why-container{grid-template-columns:1fr;gap:50px;}
+  .why-image{order:2;}
+  .get-grid,.courses,.payments,.testimonials,.packages,.wide-course-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
 
+@media(max-width:700px){
+  header{min-height:auto;padding-bottom:45px;}
+  .navbar{padding:14px;}
+  .brand h1{font-size:19px;}
+  .logo{width:55px;height:55px;}
+  .hero{padding:25px 15px;margin-top:30px;}
+  .hero-text h2{font-size:42px;}
+  .hero-text p{font-size:15px;}
+  .quran-scene{min-height:320px;}
+  section{padding:60px 15px 10px;}
+  section h2,.what-you-get h2,.follow-us h2{font-size:29px;}
+  .why-content h2{font-size:31px;}
+  #why-choose{padding:65px 5%;}
+  .why-points{grid-template-columns:1fr;gap:20px;}
+  .why-image-frame img{height:370px;}
+  form{grid-template-columns:1fr;}
+  .full{grid-column:auto;}
+  .profile-grid{grid-template-columns:1fr;}
+  .students{grid-template-columns:1fr;}
+  .chat-form{flex-direction:column;}
+  .chat-form button{padding:12px;}
+}
 
-  .hero{
-
+@media(max-width:500px){
+  .get-grid,.courses,.teachers,.payments,.testimonials,.packages,.wide-course-grid{
     grid-template-columns:1fr;
-
-    margin-top:50px;
   }
-
-
-  .hero-text h2{
-    font-size:40px;
-  }
-
-
-  form{
-    grid-template-columns:1fr;
-  }
-
-
-  .full{
-    grid-column:auto;
-  }
-
-
-  .courses,
-  .teachers,
-  .payments,
-  .students{
-
-    grid-template-columns:1fr;
-  }
-
-
-  .profile-grid{
-
-    grid-template-columns:1fr;
-  }
-
-
-  .chat-form{
-
-    flex-direction:column;
-  }
-
-
-  .chat-form button{
-
-    padding:12px;
-  }
-
+  .card{padding:20px 16px;}
+  .hero-text h2{font-size:37px;}
+  .quran-scene{min-height:290px;}
+  .moon{font-size:95px;}
+  .quran-icon{font-size:65px;}
+  .why-image-frame img{height:320px;}
 }
 
 </style>
-<style>
+</head>
 
-.academy-footer {
-  margin-top: 50px;
-  padding: 30px 20px;
-  text-align: center;
-  background: #075b3a;
-  color: white;
-  border-radius: 20px 20px 0 0;
-}
-
-.social-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 14px 0;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.social-icon {
-  font-size: 25px;
-}
-
-.footer-title {
-  margin-top: 25px;
-  font-size: 14px;
-  opacity: 0.9;
-}
-
-@media (max-width: 600px) {
-
-  .academy-footer {
-    padding: 25px 10px;
-  }
-
-  .social-item {
-    font-size: 14px;
-  }
-
-}
-
-</style>
-</head/>
-<title>Iqra Quran Academy | Online Quran Learning</title>
-   
-<meta
-  name="description"
-  content="Iqra Quran Academy - Online Quran learning, Hifz and Nazra classes."
->
-
-<link
-  rel="icon"
-  type="image/png"
-  href="g.png"
->
-  <!-- =========================
-     IQRA QURAN ACADEMY FOOTER
-========================= -->
-
-<footer class="academy-footer">
-
-  <div class="social-item">
-    <span class="social-icon">▶️</span>
-    <span>www.iqraquranacademy.com</span>
-  </div>
-
-  <div class="social-item">
-    <span class="social-icon">📷</span>
-    <span>www.iqraquranacademy.com</span>
-  </div>
-
-  <div class="social-item">
-    <span class="social-icon">🎵</span>
-    <span>www.iqraquranacademy.com</span>
-  </div>
-
-  <p class="footer-title">
-    © 2026 Iqra Quran Academy
-  </p>
-
-</footer>
 <body>
-   <a href="https://awantvhouse-crypto.github.io/Iqra-Quran-Academy/" target="_blank">
-  <img src="poster.png" alt="Iqra Quran Academy" style="width:100%; cursor:pointer;">
-</a>
-<h3>📕 Noorani Qaida</h3>
-
-    <p>
-      A beginner-friendly course for children and new learners
-      who want to start learning Quran reading from the basics.
-    </p>
-
-    <h4>What students will learn:</h4>
-
-    <ul>
-      <li>Arabic letters</li>
-      <li>Letter recognition</li>
-      <li>Harakat and basic reading</li>
-      <li>Joining letters and words</li>
-      <li>Basic pronunciation</li>
-      <li>Preparation for Quran reading</li>
-    </ul>
-
-  </div>
-
-</section>
-
-<!-- =========================
-     headER
-========================= -->
 
 <header>
 
 <div class="navbar">
 
-
 <div class="brand">
-
 <div class="logo">
-
-<img
-src="g.png"
-alt="Iqra Quran Academy Logo"
->
-
+<img src="g.png" alt="Iqra Quran Academy Logo">
 </div>
-
-
 <div>
-
-<h1>
-Iqra Quran Academy
-</h1>
-
-<small>
-Online Quran Learning
-</small>
-
+<h1>Iqra Quran Academy</h1>
+<small>Online Quran Learning</small>
 </div>
-
 </div>
-
 
 <nav>
-
-<a href="#start">
-Start
-</a>
-
-<a href="#courses">
-Courses
-</a>
-
-<a href="#teachers">
-Teachers
-</a>
-
-<a href="#login">
-Login
-</a>
-
-<a href="#chat">
-Chat
-</a>
-
+<a href="#start">Start</a>
+<a href="#courses">Courses</a>
+<a href="#teachers">Teachers</a>
+<a href="#login">Login</a>
+<a href="#chat">Chat</a>
 </nav>
 
-
 </div>
-
-
-
-<!-- HERO -->
 
 <div class="hero">
 
-
 <div class="hero-text">
 
-<h2>
-Learn Quran
-<br>
-Online With Us
-</h2>
-
+<h2>Learn Quran<br>Online With Us</h2>
 
 <p>
 Welcome to Iqra Quran Academy.
@@ -1061,1700 +951,1380 @@ Start your Quran learning journey
 with qualified teachers from home.
 </p>
 
-
-<a
-class="button"
-href="#start"
->
-Start Registration
+<a class="green-button hero-green-button" href="#start">
+📝 Start Registration
 </a>
 
-</div>
-
-
-
-<div class="quran-scene">
-
-<div class="moon">
-☾
-</div>
-
-<div class="quran-icon">
-📖
-</div>
-
-<h3>
-Quran • Knowledge • Guidance
-</h3>
-
-<p>
-Iqra Quran Academy
+<p class="hero-students">
+Join hundreds of students upgrading their knowledge every day.
 </p>
 
 </div>
 
-
+<div class="quran-scene">
+<div class="moon">☾</div>
+<div class="quran-icon">📖</div>
+<h3>Quran • Knowledge • Guidance</h3>
+<p>Iqra Quran Academy</p>
 </div>
 
+</div>
 </header>
 
 
+<section class="what-you-get">
 
-<!-- =========================
-     REGISTRATION
-========================= -->
+<h2>What You’ll Get</h2>
+
+<div class="get-grid">
+
+<div class="get-card">
+<div class="get-icon">🎓</div>
+<h3>Live Classes</h3>
+<p>Real-time learning experiences with qualified teachers.</p>
+</div>
+
+<div class="get-card">
+<div class="get-icon">🕐</div>
+<h3>Flexible Scheduling</h3>
+<p>Learn with classes that fit your available time.</p>
+</div>
+
+<div class="get-card">
+<div class="get-icon">👤</div>
+<h3>1-on-1 or Group Sessions</h3>
+<p>Choose personalized or group learning sessions.</p>
+</div>
+
+<div class="get-card">
+<div class="get-icon">💻</div>
+<h3>100% Online Access</h3>
+<p>Join your classes from anywhere on any device.</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="academy-info">
+
+<div class="info-card">
+
+<div class="info-icon">📖</div>
+
+<h3>Learn Quran Correctly from Home with Iqra Quran Academy</h3>
+
+<p class="info-short">
+Iqra Quran Academy is an online learning platform dedicated
+to making Quran education accessible, comfortable, and
+meaningful for students of all ages. We focus on clear
+instruction, proper recitation, and consistent progress
+in a calm digital classroom environment.
+</p>
+
+<p class="info-short">
+Our classes are designed for beginners, children, and adults
+who want to learn at a suitable pace with the support of
+attentive teachers and flexible scheduling options.
+</p>
+
+</div>
+</section>
+
 
 <section id="start">
 
-<h2>
-Student Registration
-</h2>
+<h2>Student Registration</h2>
 
-<p class="subtitle">
-Create your student profile.
-</p>
-
+<p class="subtitle">Create your student profile.</p>
 
 <div class="card">
-
 
 <form id="studentForm">
 
-
 <label>
-
 Student Name
-
-<input
-id="studentName"
-type="text"
-placeholder="Student name"
-required
->
-
+<input id="studentName" type="text" placeholder="Student name"
+required autocomplete="name" maxlength="80">
 </label>
 
-
-
 <label>
-
 Father Name
-
-<input
-id="fatherName"
-type="text"
-placeholder="Father name"
-required
->
-
+<input id="fatherName" type="text" placeholder="Father name"
+required maxlength="80">
 </label>
 
-
-
 <label>
-
 Years Old
-
-<input
-id="studentAge"
-type="number"
-placeholder="Age"
-required
->
-
+<input id="studentAge" type="number" placeholder="Age"
+min="1" max="120" required>
 </label>
 
-
-
 <label>
-
 School Name
-
-<input
-id="schoolName"
-type="text"
-placeholder="School name"
->
-
+<input id="schoolName" type="text" placeholder="School name"
+maxlength="120">
 </label>
 
-
-
 <label>
-
 Address
-
-<input
-id="studentAddress"
-type="text"
-placeholder="Address"
->
-
+<input id="studentAddress" type="text" placeholder="Address"
+maxlength="200">
 </label>
 
-
-
 <label>
-
 Phone Number
-
-<input
-id="studentPhone"
-type="tel"
-placeholder="+92..."
-required
->
-
+<input id="studentPhone" type="tel" placeholder="+92..."
+required maxlength="25" autocomplete="tel">
 </label>
 
-
-
 <label>
-
-Course
-
-<select
-id="studentCourse"
-required
->
-
-<option value="">
 Select Course
-</option>
 
-<option>
-Hifz - $100 per month
-</option>
+<select id="studentCourse" required>
 
-<option>
-tajweed - $50 per month
-</option>
+<option value="">Select Course</option>
 
-<option>
-Nazra - $80 per month
-</option>
+<optgroup label="🇵🇰 PK — Pakistan — Rs. 6,000 / month">
+<option value="PK|Hifz|Rs. 6,000 / month">Hifz</option>
+<option value="PK|Nazra|Rs. 6,000 / month">Nazra</option>
+<option value="PK|Tajweed|Rs. 6,000 / month">Tajweed</option>
+</optgroup>
+
+<optgroup label="🇦🇪 AE — UAE — AED 330.75 / month">
+<option value="AE|Hifz|AED 330.75 / month">Hifz</option>
+<option value="AE|Nazra|AED 330.75 / month">Nazra</option>
+<option value="AE|Tajweed|AED 330.75 / month">Tajweed</option>
+</optgroup>
+
+<optgroup label="🇸🇦 SA — Saudi Arabia — SAR 338.20 / month">
+<option value="SA|Hifz|SAR 338.20 / month">Hifz</option>
+<option value="SA|Nazra|SAR 338.20 / month">Nazra</option>
+<option value="SA|Tajweed|SAR 338.20 / month">Tajweed</option>
+</optgroup>
+
+<optgroup label="🇺🇸 US — United States — $90 / month">
+<option value="US|Hifz|$90 / month">Hifz</option>
+<option value="US|Nazra|$90 / month">Nazra</option>
+<option value="US|Tajweed|$90 / month">Tajweed</option>
+</optgroup>
+
+<optgroup label="🇬🇧 GB — United Kingdom — £70 / month">
+<option value="GB|Hifz|£70 / month">Hifz</option>
+<option value="GB|Nazra|£70 / month">Nazra</option>
+<option value="GB|Tajweed|£70 / month">Tajweed</option>
+</optgroup>
+
+<optgroup label="🇨🇦 CA — Canada — $90 / month">
+<option value="CA|Hifz|$90 / month">Hifz</option>
+<option value="CA|Nazra|$90 / month">Nazra</option>
+<option value="CA|Tajweed|$90 / month">Tajweed</option>
+</optgroup>
 
 </select>
-
 </label>
 
-
-
 <label>
-
 Teacher
 
-<select
-id="studentTeacher"
-required
->
-
-<option value="">
-Select Teacher
-</option>
-
-<option>
-Abdullah Shahzad
-</option>
-
-<option>
-Zain Ilyas
-</option>
-
+<select id="studentTeacher" required>
+<option value="">Select Teacher</option>
+<option value="Abdullah Shahzad">Abdullah Shahzad</option>
+<option value="Zain Ilyas">Zain Ilyas</option>
 </select>
-
 </label>
 
-
-
-<button
-class="button full"
-type="submit"
->
-
-Create Student Profile
-<button
-  type="button"
-  class="green-button"
-  onclick="sendStudentToTeacher()"
->
-  📱 Send Profile to Teacher
-</button>
+<button type="button" class="green-button full" id="registerButton">
+📱 Send Registration
 </button>
 
 </form>
 
-
-<div
-id="studentCreated"
-class="notice"
-></div>
-
+<div id="studentCreated" class="notice"></div>
 
 </div>
-
 </section>
 
-
-
-<!-- =========================
-     COURSES
-========================= -->
 
 <section id="courses">
 
-<h2>
-Courses & Fees
-</h2>
+<h2>Courses & Fees</h2>
 
-<p class="subtitle">
-Choose your Quran learning program.
-</p>
-
+<p class="subtitle">Choose your Quran learning program.</p>
 
 <div class="courses">
 
+<div class="course">
+<div class="course-icon">📗</div>
+<h3>Hifz</h3>
+<p>Quran memorisation program.</p>
+<span class="price">Rs. 6,000 / month</span>
+</div>
 
 <div class="course">
-
-<div class="course-icon">
-📗
+<div class="course-icon">📖</div>
+<h3>Nazra</h3>
+<p>Quran reading program.</p>
+<span class="price">Rs. 6,000 / month</span>
 </div>
-
-<h3>
-Hifz
-</h3>
-
-<p>
-Quran memorisation program.
-</p>
-
-<span class="price">
-$100 per month
-</span>
-
-</div>
-
-
 
 <div class="course">
-
-<div class="course-icon">
-📖
+<div class="course-icon">✨</div>
+<h3>Tajweed</h3>
+<p>Additional Tajweed option.</p>
+<span class="price">Rs. 6,000 / month</span>
 </div>
 
-<h3>
-Nazra 
-</h3>
-
-<p>
-Quran reading program.
-</p>
-
-<span class="price">
-$50 per month
-</span>
-
 </div>
-
-
-
-<div class="course">
-
-<div class="course-icon">
-✨
-</div>
-
-<h3>
-tajweed 
-</h3>
-
-<p>
-Additional tajweed option.
-</p>
-
-<span class="price">
-$80 per month
-</span>
-
-</div>
-
-
-</div>
-
 </section>
 
 
+<section id="wide-courses">
 
-<!-- =========================
-     TEACHERS
-========================= -->
+<div class="wide-courses-title">
+
+<span>OUR COURSES</span>
+
+<h2>Explore Our Wide Range of Quran and Islamic Courses</h2>
+
+<p>
+Learn the Quran and Islamic knowledge with structured
+courses designed for students of different ages and levels.
+</p>
+
+</div>
+
+<div class="wide-course-grid">
+
+<div class="wide-course-card">
+<div class="wide-course-icon">📖</div>
+<h3>Nazra</h3>
+<p>
+Learn the basics of Quran reading from the beginning
+with proper pronunciation and guidance.
+</p>
+<a href="#start" class="wide-course-button">Learn More</a>
+</div>
+
+<div class="wide-course-card">
+<div class="wide-course-icon">📗</div>
+<h3>Tajweed</h3>
+<p>
+Improve your Quran reading skills with proper
+pronunciation, fluency and regular practice.
+</p>
+<a href="#start" class="wide-course-button">Learn More</a>
+</div>
+
+<div class="wide-course-card">
+<div class="wide-course-icon">🕌</div>
+<h3>Hifz</h3>
+<p>
+Memorize the Holy Quran step by step with a
+structured and supportive learning program.
+</p>
+<a href="#start" class="wide-course-button">Learn More</a>
+</div>
+
+</div>
+</section>
+
+
+<section id="why-choose">
+
+<div class="why-container">
+
+<div class="why-content">
+
+<span class="why-tag">WHY CHOOSE US</span>
+
+<h2>Why Choose Iqra Quran Academy?</h2>
+
+<p class="subtitle">
+Learn Quran with a comfortable, supportive and structured
+online learning experience.
+</p>
+
+<div class="why-points">
+
+<div class="why-point">
+<div class="why-icon">✓</div>
+<div>
+<h3>Expert Quran Tutors</h3>
+<p>Learn from experienced teachers who focus on correct Quran reading and Tajweed.</p>
+</div>
+</div>
+
+<div class="why-point">
+<div class="why-icon">✓</div>
+<div>
+<h3>One-on-One Learning</h3>
+<p>Personalized online classes where every student receives individual attention.</p>
+</div>
+</div>
+
+<div class="why-point">
+<div class="why-icon">✓</div>
+<div>
+<h3>Flexible Timings</h3>
+<p>Choose class timings that fit your daily routine and make Quran learning convenient.</p>
+</div>
+</div>
+
+<div class="why-point">
+<div class="why-icon">✓</div>
+<div>
+<h3>Learn From Home</h3>
+<p>Connect with the Quran from the comfort of your home through our online classes.</p>
+</div>
+</div>
+
+</div>
+
+<div class="why-choose-card">
+
+<div class="why-choose-icon">📖</div>
+
+<h3>About Our Quran Learning</h3>
+
+<p class="why-short">
+We are dedicated to providing accessible and meaningful
+Quranic education for students of different ages and
+learning levels.
+</p>
+
+<button class="why-learn" onclick="toggleWhyChoose()">
+Learn More ...
+</button>
+
+<div id="whyChooseFull" class="why-full">
+
+<p>
+At Iqra Quran Academy, we are dedicated to enlightening
+Muslims with the authentic teachings of the Holy Quran.
+Our Online Quran Academy focuses on delivering Quranic
+education and Islamic principles in a structured,
+systematic, and easy-to-understand manner.
+</p>
+
+<p>
+Our mission is to help students learn the Quran with
+proper Tajweed, ensuring clarity, correctness, and
+spiritual growth in a comfortable online learning
+environment.
+</p>
+
+<p>
+We strongly believe in making Quranic education
+accessible and affordable for everyone. Our classes
+are designed to support beginners, children, adults,
+and learners who want to improve their Quran reading,
+memorisation, and Tajweed skills.
+</p>
+
+<p>
+At Iqra Quran Academy, we strive to create a welcoming
+and supportive atmosphere where students of all ages
+can connect with the Quran, strengthen their faith,
+and grow spiritually — right from the comfort of their
+homes.
+</p>
+
+</div>
+</div>
+</div>
+
+<div class="why-image">
+<div class="why-image-frame">
+<img src="imagesquran-learning.jpg" alt="Student learning Quran online">
+</div>
+</div>
+
+</div>
+</section>
+
+
+<section class="package-section">
+
+<div class="package-title">
+<h2>Choose the Best Package for Online Quran Classes</h2>
+<p>Select a package that suits your learning needs.</p>
+</div>
+
+<div class="packages">
+
+<div class="package">
+<div class="package-icon">🇵🇰</div>
+<h3>Pakistan Quran Classes</h3>
+<div class="package-price">Rs. 6,000 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+<div class="package">
+<div class="package-icon">🇦🇪</div>
+<h3>UAE Quran Classes</h3>
+<div class="package-price">AED 330.75 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+<div class="package">
+<div class="package-icon">🇸🇦</div>
+<h3>Saudi Arabia Quran Classes</h3>
+<div class="package-price">SAR 338.20 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+<div class="package">
+<div class="package-icon">🇺🇸</div>
+<h3>USA Quran Classes</h3>
+<div class="package-price">$90 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+<div class="package">
+<div class="package-icon">🇬🇧</div>
+<h3>UK Quran Classes</h3>
+<div class="package-price">£70 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+<div class="package">
+<div class="package-icon">🇨🇦</div>
+<h3>Canada Quran Classes</h3>
+<div class="package-price">$90 / month</div>
+<ul>
+<li>16-25 Minutes / Day</li>
+<li>6 Days / Week</li>
+<li>26 Classes / Month</li>
+</ul>
+<div class="package-subjects">
+<div>Nazra • Hifz • Tajweed</div>
+<div>Quran Reading • Proper Recitation</div>
+</div>
+<a href="#start" class="package-button">Enroll Now</a>
+</div>
+
+</div>
+</section>
+
 
 <section id="teachers">
 
-<h2>
-Our Teachers
-</h2>
+<h2>Our Teachers</h2>
 
-<p class="subtitle">
-Choose your Quran teacher.
-</p>
-
+<p class="subtitle">Choose your Quran teacher.</p>
 
 <div class="teachers">
 
+<div class="teacher">
+<h3>Hafiz Abdullah Shahzad</h3>
+<div class="info">Qualified Quran Teacher</div>
+<div class="info">Available for Hifz, Nazra & Tajweed</div>
+<div class="teacher-buttons">
+<button class="green-button" onclick="openTeacherChat('Abdullah Shahzad')">💬 Chat</button>
+</div>
+</div>
 
 <div class="teacher">
-
-<h3>
-Hafiz Abdullah Shahzad
-</h3>
-
-
-<div class="info">
-Father: Shahzad Ahmad
-</div>
-
-<div class="info">
-Age: 13
-</div>
-
-<div class="info">
-School: Iqra Huffaz
-</div>
-
-<div class="info">
-Address: H Block, Multan Road
-</div>
-
-
+<h3>Hafiz Zain Ilyas</h3>
+<div class="info">Qualified Quran Teacher</div>
+<div class="info">Available for Hifz, Nazra & Tajweed</div>
 <div class="teacher-buttons">
-
-<a
-class="green-button"
-href="tel:03054330064"
->
-Contact Abdullah
-</a>
-
-
-<button
-class="green-button"
-onclick="openTeacherChat('Abdullah Shahzad')"
->
-Chat
-</button>
-
+<button class="green-button" onclick="openTeacherChat('Zain Ilyas')">💬 Chat</button>
+</div>
 </div>
 
 </div>
-
-
-
-<div class="teacher">
-
-<h3>
-Hafiz Zain Ilyas
-</h3>
-
-
-<div class="info">
-Father: Ilyass
-</div>
-
-<div class="info">
-Age: 13
-</div>
-
-<div class="info">
-School: Iqra Huffaz
-</div>
-
-<div class="info">
-Address: Mansura Bazaar, Lahore
-</div>
-
-
-<div class="teacher-buttons">
-
-<a
-class="green-button"
-href="tel:+923440950974"
->
-Contact Zain
-</a>
-
-
-<button
-class="green-button"
-onclick="openTeacherChat('Zain Ilyas')"
->
-Chat
-</button>
-
-</div>
-
-</div>
-
-
-</div>
-
 </section>
 
-
-
-<!-- =========================
-     LOGIN
-========================= -->
 
 <section id="login">
 
-  <h2>Teacher Login</h2>
+<h2>Teacher Login</h2>
 
-  <p class="subtitle">
-    Enter your teacher name and password.
-  </p>
-
-  <div class="card">
-
-    <form id="loginForm">
-
-      <label>
-        Teacher
-
-        <select id="loginTeacher" required>
-
-          <option value="">
-            Select Teacher
-          </option>
-
-          <option value="Abdullah Shahzad">
-            Abdullah Shahzad
-          </option>
-
-          <option value="Zain Ilyas">
-            Zain Ilyas
-          </option>
-
-        </select>
-
-      </label>
-
-
-      <label>
-        Password
-
-        <input
-          id="loginPassword"
-          type="password"
-          placeholder="Enter password"
-          required
-        >
-
-      </label>
-
-
-      <button
-        class="button full"
-        type="submit"
-      >
-        Login
-      </button>
-
-    </form>
-
-
-    <div
-      id="loginMessage"
-      class="notice"
-    ></div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================
-     TEACHER DASHBOARD
-========================= -->
-
-<section
-id="dashboard"
-style="display:none;"
->
-
-<h2>
-Teacher Dashboard
-</h2>
-
-<p class="subtitle">
-Your students.
+<p style="margin:10px 0 15px;font-size:14px;line-height:1.5;color:#666;">
+<strong>For Teachers Only:</strong><br>
+This login area is provided for teachers to view and manage
+their students. Please do not open or use this section unless
+you are an authorized teacher.
 </p>
 
+<p class="subtitle">Enter your teacher name and password.</p>
 
 <div class="card">
 
-<h3 id="dashboardTeacherName">
+<form id="loginForm">
+
+<label>
 Teacher
-</h3>
 
-
-<div
-id="dashboardTeacherInfo"
-class="info"
->
-</div>
-
-
-<h3 style="margin-top:25px;">
-My Students
-</h3>
-
-
-<div
-id="teacherStudents"
-class="students"
->
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<!-- =========================
-     STUDENT PROFILE
-========================= -->
-
-<section
-id="studentProfile"
-style="display:none;"
->
-
-<h2>
-Student Profile
-</h2>
-
-
-<div class="card">
-
-
-<h3 id="profileName">
-</h3>
-
-
-<div class="profile-grid">
-
-
-<div class="profile-item">
-
-<strong>
-Father Name
-</strong>
-
-<span id="profileFather">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-Age
-</strong>
-
-<span id="profileAge">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-School
-</strong>
-
-<span id="profileSchool">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-Address
-</strong>
-
-<span id="profileAddress">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-Phone
-</strong>
-
-<span id="profilePhone">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-Course
-</strong>
-
-<span id="profileCourse">
-</span>
-
-</div>
-
-
-
-<div class="profile-item">
-
-<strong>
-Teacher
-</strong>
-
-<span id="profileTeacher">
-</span>
-
-</div>
-
-
-</div>
-
-
-<div class="teacher-buttons">
-
-
-<button
-class="green-button"
-onclick="openStudentChat()"
->
-💬 Open Chat
-</button>
-
-
-<a
-id="studentCall"
-class="green-button"
-href="#"
->
-📞 Call
-</a>
-
-
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<!-- =========================
-     CHAT
-========================= -->
-
-<section id="chat">
-
-<h2>
-Chat
-</h2>
-
-<p class="subtitle">
-Teacher and student chat interface.
-</p>
-
-
-<div class="chat-box">
-
-
-<div
-id="chatheader"
-class="chat-header"
->
-Select a teacher or student
-</div>
-
-
-<div
-id="chatMessages"
-class="chat-messages"
->
-
-<div class="message">
-Assalam-o-Alaikum! Please select a teacher or student.
-</div>
-
-</div>
-
-
-<form
-id="chatForm"
-class="chat-form"
->
+<select id="loginTeacher" required>
+<option value="">Select Teacher</option>
+<option value="Abdullah Shahzad">Abdullah Shahzad</option>
+<option value="Zain Ilyas">Zain Ilyas</option>
+</select>
+</label>
+
+<label>
+Password
 
 <input
-id="chatInput"
-type="text"
-placeholder="Write your message..."
+id="loginPassword"
+type="password"
+placeholder="Enter password"
 required
+autocomplete="current-password"
+maxlength="100"
 >
+</label>
 
-
-<button type="submit">
-Send
-</button>
-
+<button class="button full" type="submit">Login</button>
 
 </form>
 
+<div id="loginMessage" class="notice"></div>
 
+<div class="security-notice">
+🔐 <strong>Teacher access only.</strong>
+For security, please log out after viewing student information
+and do not share your teacher password with anyone.
 </div>
 
+</div>
 </section>
 
 
+<section id="dashboard" style="display:none;">
 
-<!-- =========================
-     FEES
-========================= -->
+<h2>Teacher Dashboard</h2>
+
+<p class="subtitle">Your students.</p>
+
+<div class="card">
+
+<h3 id="dashboardTeacherName">Teacher</h3>
+
+<div id="dashboardTeacherInfo" class="info"></div>
+
+<h3 style="margin-top:25px;">My Students</h3>
+
+<div id="teacherStudents" class="students"></div>
+
+<button id="logoutButton" class="green-button logout-button" type="button">
+🚪 Logout
+</button>
+
+</div>
+</section>
+
+
+<section id="studentProfile" style="display:none;">
+
+<h2>Student Profile</h2>
+
+<div class="card">
+
+<h3 id="profileName"></h3>
+
+<div class="profile-grid">
+
+<div class="profile-item"><strong>Father Name</strong><span id="profileFather"></span></div>
+<div class="profile-item"><strong>Age</strong><span id="profileAge"></span></div>
+<div class="profile-item"><strong>School</strong><span id="profileSchool"></span></div>
+<div class="profile-item"><strong>Country</strong><span id="profileCountry"></span></div>
+<div class="profile-item"><strong>Address</strong><span id="profileAddress"></span></div>
+<div class="profile-item"><strong>Phone</strong><span id="profilePhone"></span></div>
+<div class="profile-item"><strong>Course</strong><span id="profileCourse"></span></div>
+<div class="profile-item"><strong>Teacher</strong><span id="profileTeacher"></span></div>
+
+</div>
+
+<div class="teacher-buttons">
+<button class="green-button" onclick="openStudentChat()">💬 Open Chat</button>
+<a id="studentCall" class="green-button" href="#">📞 Call</a>
+</div>
+
+</div>
+</section>
+
+
+<section id="chat">
+
+<h2>Chat</h2>
+
+<p class="subtitle">Teacher and student chat interface.</p>
+
+<div class="chat-box">
+
+<div id="chatheader" class="chat-header">Select a teacher or student</div>
+
+<div id="chatMessages" class="chat-messages">
+<div class="message">
+Assalam-o-Alaikum! Please select a teacher or student.
+</div>
+</div>
+
+<form id="chatForm" class="chat-form">
+<input id="chatInput" type="text" placeholder="Write your message..." required maxlength="500">
+<button type="submit">Send</button>
+</form>
+
+</div>
+</section>
+
 
 <section id="fees">
 
-<h2>
-Payment Methods
-</h2>
+<h2>Payment Methods</h2>
 
-<p class="subtitle">
-Academy fee payment options.
-</p>
-
+<p class="subtitle">Academy fee payment options.</p>
 
 <div class="payments">
 
+<div class="payment">
+<h3>EasyPaisa</h3>
+<p>Send your academy fee through EasyPaisa.</p>
+<br>
+<button class="green-button" onclick="showPaymentMessage()">Payment Details</button>
+</div>
 
 <div class="payment">
-
-<h3>
-EasyPaisa
-</h3>
-
-<p>
-Send your academy fee through EasyPaisa.
-</p>
-
+<h3>UBL</h3>
+<p>Bank transfer payment option.</p>
 <br>
-
-<button
-class="green-button"
-onclick="showPaymentMessage()"
->
-Payment Details
-</button>
-
+<button class="green-button" onclick="showPaymentMessage()">Payment Details</button>
 </div>
-
-
 
 <div class="payment">
-
-<h3>
-UBL
-</h3>
-
-<p>
-Bank transfer payment option.
-</p>
-
+<h3>Bank Transfer</h3>
+<p>Contact academy for payment details.</p>
 <br>
-
-<button
-class="green-button"
-onclick="showPaymentMessage()"
->
-Payment Details
-</button>
+<button class="green-button" onclick="showPaymentMessage()">Payment Details</button>
+</div>
 
 </div>
 
-
-
-<div class="payment">
-
-<h3>
-Bank Transfer
-</h3>
-
-<p>
-Contact academy for payment details.
-</p>
-
-<br>
-
-<button
-class="green-button"
-onclick="showPaymentMessage()"
->
-Payment Details
-</button>
-
-</div>
-
-
-</div>
-
-
-<div
-id="paymentNotice"
-class="notice"
-></div>
+<div id="paymentNotice" class="notice"></div>
 
 </section>
 
 
+<section id="about">
 
-<!-- =========================
-     FOOTER
-========================= -->
+<h2>About Us</h2>
+
+<p class="about-text">
+Our mission is to provide accessible, high-quality Quranic
+education for learners of all ages. With dedicated teachers
+and a caring learning environment, we aim to help students
+develop their Quran reading, memorisation, and Tajweed skills.
+</p>
+
+<p class="about-text">
+Whether you are learning the Qur’an, memorising it, or
+improving your Tajweed — we are here to help every student
+learn with knowledge, confidence, and good values.
+</p>
+
+</section>
+
+
+<section class="follow-us">
+
+<h2>Follow Us</h2>
+
+<p>
+Stay connected with Iqra Quran Academy
+and follow us for updates and learning.
+</p>
+
+<div class="social-links">
+<a class="social-link" href="#" aria-label="Facebook">📘</a>
+<a class="social-link" href="#" aria-label="Instagram">📷</a>
+<a class="social-link" href="#" aria-label="YouTube">▶️</a>
+<a class="social-link" href="#" aria-label="WhatsApp">💬</a>
+</div>
+
+</section>
+
+
+<section id="learners">
+
+<h2>What Our Learners Say</h2>
+
+<p class="subtitle">Hear from our students about their learning experience.</p>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<div class="testimonial-icon">📖</div>
+<p>
+The lessons have helped me improve my Quran reading
+and Tajweed. The learning experience is simple and
+easy to understand.
+</p>
+<h3>— Quran Student</h3>
+</div>
+
+<div class="testimonial">
+<div class="testimonial-icon">🌟</div>
+<p>
+I enjoy learning with my teacher. The classes are
+friendly and help me learn step by step.
+</p>
+<h3>— Academy Learner</h3>
+</div>
+
+<div class="testimonial">
+<div class="testimonial-icon">💚</div>
+<p>
+Iqra Quran Academy provides a comfortable environment
+to learn the Quran from home.
+</p>
+<h3>— Student</h3>
+</div>
+
+</div>
+
+<div class="testimonial-dots">● ○ ○</div>
+
+</section>
+
 
 <footer>
 
-<h3>
-Iqra Quran Academy
-</h3>
+<h3>Iqra Quran Academy</h3>
 
-<p>
-Quran Learning • Hifz • Nazra • Online Classes
-</p>
+<p>Quran Learning • Hifz • Nazra • Tajweed • Online Classes</p>
 
 <br>
 
-<p>
-© 2026 Iqra Quran Academy
-</p>
+<p>© 2026 Iqra Quran Academy</p>
 
 </footer>
 
 
-
 <script>
 
-/* =================================
-   STUDENT STORAGE
-================================= */
+/* =========================================
+   STATE & STORAGE
+========================================= */
 
-let students =
-JSON.parse(
-  localStorage.getItem(
-    "iqraStudents"
-  )
-) || [];
+let students = [];
+try{
+  students = JSON.parse(localStorage.getItem("iqraStudents")) || [];
+}catch(e){
+  students = [];
+}
 
+let messagesStore = {};
+try{
+  messagesStore = JSON.parse(localStorage.getItem("iqraMessages")) || {};
+}catch(e){
+  messagesStore = {};
+}
 
 let currentStudent = null;
-
 let currentChatPerson = null;
+let currentChatStudentId = null;
+let currentLoggedInTeacher = null;
+let sessionTimer = null;
+
+const SESSION_TIME = 30 * 60 * 1000;
+
+function saveStudents(){
+  localStorage.setItem("iqraStudents", JSON.stringify(students));
+}
+
+function saveMessages(){
+  localStorage.setItem("iqraMessages", JSON.stringify(messagesStore));
+}
 
 
-/* =================================
+/* =========================================
    TEACHERS
-================================= */
+========================================= */
 
 const teachers = {
-
-  "Abdullah Shahzad": {
-
-    displayName:
-      "Hafiz Abdullah Shahzad",
-
-    information:
-      "Father: Shahzad Ahmad | Age: 13 | School: Iqra Huffaz | Address: H Block, Multan Road",
-
-    phone:
-      "03054330064"
-
+  "Abdullah Shahzad":{
+    displayName:"Hafiz Abdullah Shahzad",
+    information:"Quran Teacher | Hifz, Nazra & Tajweed",
+    whatsapp:"923054330064"
   },
-
-
-  "Zain Ilyas": {
-
-    displayName:
-      "Hafiz Zain Ilyas",
-
-    information:
-      "Father: Ilyass | Age: 13 | School: Iqra Huffaz | Address: Mansura Bazaar, Lahore",
-
-    phone:
-      "+923440950974"
-
+  "Zain Ilyas":{
+    displayName:"Hafiz Zain Ilyas",
+    information:"Quran Teacher | Hifz, Nazra & Tajweed",
+    whatsapp:"923440950974"
   }
-
 };
-
-
-/* =================================
-   REGISTER STUDENT
-================================= */
-
-document
-.getElementById("studentForm")
-.addEventListener(
-"submit",
-function(event){
-
-  event.preventDefault();
-
-
-  const student = {
-
-    id:
-      Date.now(),
-
-    name:
-      document
-      .getElementById(
-        "studentName"
-      )
-      .value
-      .trim(),
-
-    father:
-      document
-      .getElementById(
-        "fatherName"
-      )
-      .value
-      .trim(),
-
-    age:
-      document
-      .getElementById(
-        "studentAge"
-      )
-      .value,
-
-    school:
-      document
-      .getElementById(
-        "schoolName"
-      )
-      .value
-      .trim(),
-
-    address:
-      document
-      .getElementById(
-        "studentAddress"
-      )
-      .value
-      .trim(),
-
-    phone:
-      document
-      .getElementById(
-        "studentPhone"
-      )
-      .value
-      .trim(),
-
-    course:
-      document
-      .getElementById(
-        "studentCourse"
-      )
-      .value,
-
-    teacher:
-      document
-      .getElementById(
-        "studentTeacher"
-      )
-      .value
-
-  };
-
-
-  students.push(student);
-
-
-  localStorage.setItem(
-    "iqraStudents",
-    JSON.stringify(
-      students
-    )
-  );
-
-
-  const notice =
-    document
-    .getElementById(
-      "studentCreated"
-    );
-
-
-  notice.style.display =
-    "block";
-
-
-  notice.innerText =
-    "Profile created successfully! Teacher: "
-    +
-    student.teacher;
-
-
-  this.reset();
-
-
-  updateDashboard(
-    student.teacher
-  );
-
-});
-
-
-/* =================================
-   LOGIN
-================================= */
-
-/* =================================
-   SIMPLE TEACHER LOGIN
-================================= */
 
 const teacherPasswords = {
-
-  "Abdullah Shahzad": "qwerty12345",
-
-  "Zain Ilyas": "ssd42"
-
+  "Abdullah Shahzad":"qwerty12345",
+  "Zain Ilyas":"ssd42"
 };
 
 
-document
-  .getElementById("loginForm")
-  .addEventListener("submit", function(event) {
+/* =========================================
+   HELPERS
+========================================= */
 
-    event.preventDefault();
+function showNotice(elementId, message, type){
+  const element = document.getElementById(elementId);
+  if(!element) return;
 
-    const teacher =
-      document.getElementById(
-        "loginTeacher"
-      ).value;
+  element.style.display = "block";
+  element.innerText = message;
 
-    const password =
-      document.getElementById(
-        "loginPassword"
-      ).value;
-
-    const message =
-      document.getElementById(
-        "loginMessage"
-      );
-
-
-    if (
-      teacherPasswords[teacher] &&
-      teacherPasswords[teacher] === password
-    ) {
-
-      message.style.display = "block";
-
-      message.innerText =
-        "Login successful.";
-
-      showTeacherDashboard(teacher);
-
-      document
-        .getElementById("dashboard")
-        .scrollIntoView({
-          behavior: "smooth"
-        });
-
-    }
-
-    else {
-
-      message.style.display = "block";
-
-      message.innerText =
-        "Incorrect password. Profile cannot be opened.";
-
-      document
-        .getElementById("dashboard")
-        .style.display = "none";
-
-    }
-
-  });
-
-
-/* =================================
-   TEACHER DASHBOARD
-================================= */
-
-function showTeacherDashboard(
-  teacherName
-){
-
-  document
-  .getElementById(
-    "dashboard"
-  )
-  .style.display =
-    "block";
-
-
-  document
-  .getElementById(
-    "dashboardTeacherName"
-  )
-  .innerText =
-    teachers[
-      teacherName
-    ].displayName;
-
-
-  document
-  .getElementById(
-    "dashboardTeacherInfo"
-  )
-  .innerText =
-    teachers[
-      teacherName
-    ].information;
-
-
-  updateDashboard(
-    teacherName
-  );
-
-
-  document
-  .getElementById(
-    "dashboard"
-  )
-  .scrollIntoView({
-    behavior:
-      "smooth"
-  });
-
-}
-
-
-/* =================================
-   UPDATE STUDENT LIST
-================================= */
-
-function updateDashboard(
-  teacherName
-){
-
-  const list =
-    document
-    .getElementById(
-      "teacherStudents"
-    );
-
-
-  list.innerHTML =
-    "";
-
-
-  const myStudents =
-    students.filter(
-      student =>
-        student.teacher
-        ===
-        teacherName
-    );
-
-
-  if(
-    myStudents.length
-    ===
-    0
-  ){
-
-    list.innerHTML =
-
-      '<div class="student-card">' +
-
-      '<h3>No students yet</h3>' +
-
-      '<p>Students who select this teacher will appear here.</p>' +
-
-      '</div>';
-
-    return;
-
+  if(type === "error"){
+    element.style.background = "#ffeaea";
+    element.style.color = "#8a1f1f";
+    element.style.borderColor = "#efbcbc";
+  }else{
+    element.style.background = "#e5f6eb";
+    element.style.color = "#145536";
+    element.style.borderColor = "#c8e8d2";
   }
-
-
-  myStudents.forEach(
-    student => {
-
-      const card =
-        document
-        .createElement(
-          "div"
-        );
-
-
-      card.className =
-        "student-card";
-
-
-      card.innerHTML =
-
-        "<h3>"
-        +
-        student.name
-        +
-        "</h3>"
-
-        +
-
-        "<p><b>Course:</b> "
-        +
-        student.course
-        +
-        "</p>"
-
-        +
-
-        "<p><b>Age:</b> "
-        +
-        student.age
-        +
-        "</p>"
-
-        +
-
-        "<br>"
-
-        +
-
-        '<button class="green-button" onclick="viewStudent('
-        +
-        student.id
-        +
-        ')">'
-
-        +
-
-        "View Profile"
-
-        +
-
-        "</button>";
-
-
-      list.appendChild(
-        card
-      );
-
-    }
-  );
-
 }
 
-
-/* =================================
-   VIEW STUDENT
-================================= */
-
-function viewStudent(
-  id
-){
-
-  currentStudent =
-    students.find(
-      student =>
-        student.id
-        ===
-        id
-    );
-
-
-  if(
-    !currentStudent
-  )
-    return;
-
-
-  document
-  .getElementById(
-    "studentProfile"
-  )
-  .style.display =
-    "block";
-
-
-  document
-  .getElementById(
-    "profileName"
-  )
-  .innerText =
-    currentStudent.name;
-
-
-  document
-  .getElementById(
-    "profileFather"
-  )
-  .innerText =
-    currentStudent.father;
-
-
-  document
-  .getElementById(
-    "profileAge"
-  )
-  .innerText =
-    currentStudent.age;
-
-
-  document
-  .getElementById(
-    "profileSchool"
-  )
-  .innerText =
-    currentStudent.school;
-
-
-  document
-  .getElementById(
-    "profileAddress"
-  )
-  .innerText =
-    currentStudent.address;
-
-
-  document
-  .getElementById(
-    "profilePhone"
-  )
-  .innerText =
-    currentStudent.phone;
-
-
-  document
-  .getElementById(
-    "profileCourse"
-  )
-  .innerText =
-    currentStudent.course;
-
-
-  document
-  .getElementById(
-    "profileTeacher"
-  )
-  .innerText =
-    currentStudent.teacher;
-
-
-  document
-  .getElementById(
-    "studentCall"
-  )
-  .href =
-    "tel:"
-    +
-    currentStudent.phone;
-
-
-  document
-  .getElementById(
-    "studentProfile"
-  )
-  .scrollIntoView({
-    behavior:
-      "smooth"
-  });
-
+function addMessageElement(text){
+  const box = document.getElementById("chatMessages");
+  const element = document.createElement("div");
+  element.className = "message my-message";
+  element.textContent = text;
+  box.appendChild(element);
+  box.scrollTop = box.scrollHeight;
 }
 
+function toggleWhyChoose(){
+  const info = document.getElementById("whyChooseFull");
+  const button = document.querySelector(".why-learn");
+  if(!info || !button) return;
 
-/* =================================
-   STUDENT CHAT
-================================= */
-
-function openStudentChat(){
-
-  if(
-    !currentStudent
-  )
-    return;
-
-
-  currentChatPerson =
-    currentStudent.name;
-
-
-  document
-  .getElementById(
-    "chatheader"
-  )
-  .innerText =
-    "Chat with "
-    +
-    currentStudent.name;
-
-
-  document
-  .getElementById(
-    "chat"
-  )
-  .scrollIntoView({
-    behavior:
-      "smooth"
-  });
-
-}
-
-
-/* =================================
-   TEACHER CHAT
-================================= */
-
-function openTeacherChat(
-  teacher
-){
-
-  currentChatPerson =
-    teacher;
-
-
-  document
-  .getElementById(
-    "chatheader"
-  )
-  .innerText =
-    "Chat with "
-    +
-    teacher;
-
-
-  document
-  .getElementById(
-    "chat"
-  )
-  .scrollIntoView({
-    behavior:
-      "smooth"
-  });
-
-}
-
-
-/* =================================
-   SEND MESSAGE
-================================= */
-
-document
-.getElementById(
-  "chatForm"
-)
-.addEventListener(
-"submit",
-function(event){
-
-  event.preventDefault();
-
-
-  if(
-    !currentChatPerson
-  ){
-
-    alert(
-      "Please select a teacher or student first."
-    );
-
-    return;
-
+  if(info.style.display === "block"){
+    info.style.display = "none";
+    button.innerText = "Learn More ...";
+  }else{
+    info.style.display = "block";
+    button.innerText = "Show Less ...";
   }
-
-
-  const input =
-    document
-    .getElementById(
-      "chatInput"
-    );
-
-
-  const text =
-    input.value.trim();
-
-
-  if(
-    !text
-  )
-    return;
-
-
-  const message =
-    document
-    .createElement(
-      "div"
-    );
-
-
-  message.className =
-    "message my-message";
-
-
-  message.innerText =
-    text;
-
-
-  document
-  .getElementById(
-    "chatMessages"
-  )
-  .appendChild(
-    message
-  );
-
-
-  input.value =
-    "";
-
-});
-
-
-/* =================================
-   PAYMENT NOTICE
-================================= */
+}
 
 function showPaymentMessage(){
-
-  const notice =
-    document
-    .getElementById(
-      "paymentNotice"
-    );
-
-
-  notice.style.display =
-    "block";
-
-
+  const notice = document.getElementById("paymentNotice");
+  notice.style.display = "block";
   notice.innerText =
-    "Please contact the academy for current payment details.";
-
+    "Please contact the Academy Teachers for current payment details.";
 }
-function sendStudentToTeacher() {
-
-  const name =
-    document.getElementById("studentName").value.trim();
-
-  const father =
-    document.getElementById("fatherName").value.trim();
-
-  const age =
-    document.getElementById("studentAge").value;
-
-  const school =
-    document.getElementById("schoolName").value.trim();
-
-  const address =
-    document.getElementById("studentAddress").value.trim();
-
-  const phone =
-    document.getElementById("studentPhone").value.trim();
-
-  const course =
-    document.getElementById("studentCourse").value;
-
-  const teacher =
-    document.getElementById("studentTeacher").value;
 
 
-  if (
-    !name ||
-    !father ||
-    !age ||
-    !phone ||
-    !course ||
-    !teacher
-  ) {
+/* =========================================
+   REGISTER STUDENT
+========================================= */
 
-    alert(
-      "Please complete the required student information first."
-    );
+function registerStudent(){
 
+  const form = document.getElementById("studentForm");
+
+  if(!form.checkValidity()){
+    form.reportValidity();
     return;
   }
 
+  const courseData =
+    document.getElementById("studentCourse").value.split("|");
 
-  const teacherNumbers = {
+  if(courseData.length !== 3){
+    alert("Please select the course again.");
+    return;
+  }
 
-    "Abdullah Shahzad":
-      "+923054330064",
-
-    "Zain Ilyas":
-      "923440950974"
-
+  const student = {
+    id: Date.now(),
+    name: document.getElementById("studentName").value.trim(),
+    father: document.getElementById("fatherName").value.trim(),
+    age: document.getElementById("studentAge").value.trim(),
+    school: document.getElementById("schoolName").value.trim(),
+    address: document.getElementById("studentAddress").value.trim(),
+    phone: document.getElementById("studentPhone").value.trim(),
+    country: courseData[0],
+    course: courseData[1],
+    price: courseData[2],
+    teacher: document.getElementById("studentTeacher").value
   };
 
+  students.push(student);
+  saveStudents();
 
-  const teacherNumber =
-    teacherNumbers[teacher];
+  showNotice(
+    "studentCreated",
+    "Registration successful! Teacher: " + student.teacher
+  );
 
+  sendStudentToTeacher(student);
+
+  form.reset();
+
+  if(currentLoggedInTeacher === student.teacher){
+    updateDashboard(student.teacher);
+  }
+}
+
+document
+  .getElementById("registerButton")
+  .addEventListener("click", registerStudent);
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+function sendStudentToTeacher(student){
+
+  const teacher = teachers[student.teacher];
+  if(!teacher) return;
 
   const message =
 `Assalam-o-Alaikum,
 
 New Student Registration
 
-Student Name: ${name}
-Father Name: ${father}
-Age: ${age}
-School: ${school}
-Address: ${address}
-Phone: ${phone}
-Course: ${course}
-Teacher: ${teacher}
+Student Name: ${student.name}
+Father Name: ${student.father}
+Age: ${student.age}
+School: ${student.school}
+Country: ${student.country}
+Course: ${student.course}
+Price: ${student.price}
+Address: ${student.address}
+Phone: ${student.phone}
+Teacher: ${student.teacher}
 
 Iqra Quran Academy`;
 
+  const url =
+    "https://wa.me/" + teacher.whatsapp +
+    "?text=" + encodeURIComponent(message);
 
-  const whatsappURL =
-    "https://wa.me/" +
-    teacherNumber +
-    "?text=" +
-    encodeURIComponent(message);
-
-
-  window.open(
-    whatsappURL,
-    "_blank"
-  );
-
+  window.open(url, "_blank", "noopener,noreferrer");
 }
-</script>
 
+
+/* =========================================
+   TEACHER LOGIN
+========================================= */
+
+document
+  .getElementById("loginForm")
+  .addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const teacher = document.getElementById("loginTeacher").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if(teacherPasswords[teacher] && teacherPasswords[teacher] === password){
+
+      currentLoggedInTeacher = teacher;
+
+      sessionStorage.setItem("iqraTeacherSession", teacher);
+      sessionStorage.setItem("iqraTeacherLoginTime", String(Date.now()));
+
+      showNotice("loginMessage", "Login successful.");
+
+      document.getElementById("loginPassword").value = "";
+
+      showTeacherDashboard(teacher, true);
+      startSessionTimer();
+
+    }else{
+
+      currentLoggedInTeacher = null;
+
+      showNotice(
+        "loginMessage",
+        "Incorrect password. Profile cannot be opened.",
+        "error"
+      );
+
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("studentProfile").style.display = "none";
+    }
+  });
+
+
+/* =========================================
+   SESSION
+========================================= */
+
+function startSessionTimer(){
+  clearTimeout(sessionTimer);
+  sessionTimer = setTimeout(function(){
+    alert("Your teacher session has expired. Please login again.");
+    logoutTeacher();
+  }, SESSION_TIME);
+}
+
+function clearTeacherSession(){
+  currentLoggedInTeacher = null;
+  currentStudent = null;
+  currentChatStudentId = null;
+  currentChatPerson = null;
+  sessionStorage.removeItem("iqraTeacherSession");
+  sessionStorage.removeItem("iqraTeacherLoginTime");
+  clearTimeout(sessionTimer);
+}
+
+function restoreTeacherSession(){
+
+  const teacher = sessionStorage.getItem("iqraTeacherSession");
+  const loginTime = Number(sessionStorage.getItem("iqraTeacherLoginTime"));
+
+  if(!teacher || !teachers[teacher] || !loginTime){
+    clearTeacherSession();
+    return;
+  }
+
+  if(Date.now() - loginTime >= SESSION_TIME){
+    clearTeacherSession();
+    return;
+  }
+
+  currentLoggedInTeacher = teacher;
+  showTeacherDashboard(teacher, false);
+  startSessionTimer();
+}
+
+function logoutTeacher(){
+
+  clearTeacherSession();
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("studentProfile").style.display = "none";
+  document.getElementById("loginPassword").value = "";
+
+  document.getElementById("chatMessages").innerHTML =
+    '<div class="message">Assalam-o-Alaikum! Please select a teacher or student.</div>';
+
+  document.getElementById("chatheader").innerText =
+    "Select a teacher or student";
+
+  document.getElementById("login").scrollIntoView({behavior:"smooth"});
+}
+
+document
+  .getElementById("logoutButton")
+  .addEventListener("click", logoutTeacher);
+
+["click","keydown","touchstart"].forEach(function(eventName){
+  document.addEventListener(eventName, function(){
+    if(currentLoggedInTeacher){
+      startSessionTimer();
+    }
+  }, {passive:true});
+});
+
+
+/* =========================================
+   TEACHER DASHBOARD
+========================================= */
+
+function showTeacherDashboard(teacherName, shouldScroll){
+
+  if(
+    !currentLoggedInTeacher ||
+    currentLoggedInTeacher !== teacherName ||
+    !teachers[teacherName]
+  ){
+    return;
+  }
+
+  const dashboard = document.getElementById("dashboard");
+  dashboard.style.display = "block";
+
+  document.getElementById("dashboardTeacherName").innerText =
+    teachers[teacherName].displayName;
+
+  document.getElementById("dashboardTeacherInfo").innerText =
+    teachers[teacherName].information;
+
+  updateDashboard(teacherName);
+
+  if(shouldScroll){
+    dashboard.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function updateDashboard(teacherName){
+
+  if(currentLoggedInTeacher !== teacherName) return;
+
+  const list = document.getElementById("teacherStudents");
+  if(!list) return;
+
+  list.innerHTML = "";
+
+  const myStudents =
+    students.filter(function(s){ return s.teacher === teacherName; });
+
+  if(myStudents.length === 0){
+
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "student-card";
+
+    const heading = document.createElement("h3");
+    heading.innerText = "No students yet";
+
+    const paragraph = document.createElement("p");
+    paragraph.innerText =
+      "Students who select this teacher will appear here.";
+
+    emptyCard.appendChild(heading);
+    emptyCard.appendChild(paragraph);
+    list.appendChild(emptyCard);
+
+    return;
+  }
+
+  myStudents.forEach(function(student){
+
+    const card = document.createElement("div");
+    card.className = "student-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = student.name;
+
+    const course = document.createElement("p");
+    const courseLabel = document.createElement("b");
+    courseLabel.textContent = "Course: ";
+    course.appendChild(courseLabel);
+    course.appendChild(document.createTextNode(student.course));
+
+    const age = document.createElement("p");
+    const ageLabel = document.createElement("b");
+    ageLabel.textContent = "Age: ";
+    age.appendChild(ageLabel);
+    age.appendChild(document.createTextNode(student.age));
+
+    const country = document.createElement("p");
+    const countryLabel = document.createElement("b");
+    countryLabel.textContent = "Country: ";
+    country.appendChild(countryLabel);
+    country.appendChild(document.createTextNode(student.country));
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "green-button";
+    button.textContent = "View Profile";
+    button.addEventListener("click", function(){
+      viewStudent(student.id);
+    });
+
+    card.appendChild(heading);
+    card.appendChild(course);
+    card.appendChild(age);
+    card.appendChild(country);
+    card.appendChild(document.createElement("br"));
+    card.appendChild(button);
+
+    list.appendChild(card);
+  });
+}
+
+
+/* =========================================
+   VIEW STUDENT
+========================================= */
+
+function viewStudent(id){
+
+  if(!currentLoggedInTeacher){
+    alert("Please login as a teacher first.");
+    return;
+  }
+
+  const student = students.find(function(s){ return s.id === id; });
+
+  if(!student || student.teacher !== currentLoggedInTeacher){
+    alert("Student profile could not be found.");
+    return;
+  }
+
+  currentStudent = student;
+
+  document.getElementById("studentProfile").style.display = "block";
+
+  document.getElementById("profileName").innerText = student.name;
+  document.getElementById("profileFather").innerText = student.father;
+  document.getElementById("profileAge").innerText = student.age;
+  document.getElementById("profileSchool").innerText = student.school;
+  document.getElementById("profileCountry").innerText = student.country;
+  document.getElementById("profileAddress").innerText = student.address;
+  document.getElementById("profilePhone").innerText = student.phone;
+  document.getElementById("profileCourse").innerText =
+    student.course + " — " + student.price;
+  document.getElementById("profileTeacher").innerText = student.teacher;
+
+  document.getElementById("studentCall").href =
+    "tel:" + student.phone.replace(/[^\d+]/g, "");
+
+  document.getElementById("studentProfile")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+
+/* =========================================
+   CHAT
+========================================= */
+
+function openStudentChat(){
+
+  if(!currentLoggedInTeacher || !currentStudent){
+    alert("Please login and open a student profile first.");
+    return;
+  }
+
+  if(currentStudent.teacher !== currentLoggedInTeacher){
+    alert("You are not authorized to open this student's chat.");
+    return;
+  }
+
+  currentChatPerson = currentStudent.name;
+  currentChatStudentId = currentStudent.id;
+
+  document.getElementById("chatheader").innerText =
+    "Chat with " + currentStudent.name;
+
+  loadChatMessages();
+
+  document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+}
+
+function openTeacherChat(teacher){
+
+  if(!currentLoggedInTeacher){
+    alert("Teacher chat is available after teacher login.");
+    document.getElementById("login").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  currentChatPerson = teacher;
+  currentChatStudentId = null;
+
+  document.getElementById("chatheader").innerText = "Teacher: " + teacher;
+
+  document.getElementById("chatMessages").innerHTML =
+    '<div class="message">Teacher chat selected. Please open a student profile to use student messaging.</div>';
+
+  document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+}
+
+function loadChatMessages(){
+
+  const box = document.getElementById("chatMessages");
+  box.innerHTML = "";
+
+  const list = messagesStore[currentChatStudentId] || [];
+
+  if(list.length === 0){
+    box.innerHTML = '<div class="message">No messages yet.</div>';
+    return;
+  }
+
+  list.forEach(function(text){
+    addMessageElement(text);
+  });
+}
+
+document
+  .getElementById("chatForm")
+  .addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    if(!currentLoggedInTeacher){
+      alert("Please login as a teacher first.");
+      return;
+    }
+
+    if(!currentChatStudentId){
+      alert("Please open a student profile first.");
+      return;
+    }
+
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+
+    if(!text) return;
+
+    if(!messagesStore[currentChatStudentId]){
+      messagesStore[currentChatStudentId] = [];
+    }
+
+    if(messagesStore[currentChatStudentId].length === 0){
+      document.getElementById("chatMessages").innerHTML = "";
+    }
+
+    messagesStore[currentChatStudentId].push(text);
+    saveMessages();
+
+    addMessageElement(text);
+
+    input.value = "";
+  });
+
+
+/* =========================================
+   START
+========================================= */
+
+restoreTeacherSession();
+
+</script>
 
 </body>
 </html>
