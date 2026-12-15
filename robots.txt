@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awantvhouse-crypto.github.io/Iqra-Quran-Academy/sitemap.xml
